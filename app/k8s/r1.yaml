@@ -8,9 +8,11 @@ spec:
   containers:
     - name: thecache
       image: redis
+        # ports:
+        #   - containerPort: 6379
     - name: theapp
       image: stefanprodan/podinfo
-      command: ["./podinfo","--cache-server=redis://rediscache:6379"]   
+      command: ["./podinfo","--cache-server=redis://localhost:6379"]   
 
 
 
