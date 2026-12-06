@@ -1,0 +1,10 @@
+services:
+  cache:
+    image: redis
+    container_name: rediscache  
+  app:
+    image: podinfo1
+    ports:
+      - "9898:9898"
+    command: ["./podinfo","--cache-server=redis://rediscache:6379"]    
+        
