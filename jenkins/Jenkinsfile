@@ -6,7 +6,7 @@ steps{
 withCredentials([
 usernamePassword(
 credentialsId: 'credz',
-usernamePassword: 'Dockrrwho',
+usernameVariable: 'Dockrrwho',
 passwordVariable: 'Dockrrhow'
 
 )
