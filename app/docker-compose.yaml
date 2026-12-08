@@ -3,7 +3,7 @@ services:
     image: redis
     container_name: rediscache  
   app:
-    image: newpodinfo:b36
+    image: newpodinfo:b41
     pull_policy: never
     ports:
       - "9898:9898"
