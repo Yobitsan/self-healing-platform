@@ -1,9 +1,20 @@
 pipeline{
 agent any
 stages{
-stage('tast'){
+stage('building image'){
 steps{
-echo 'testing'
+withCredentials([
+usernamePassword(
+credentialsId: 'credz',
+usernamePassword: 'Dockrrwho',
+passwordVariable: 'Dockrrhow'
+
+)
+]){
+sh '''echo "$Dockrrhow"|docker login -u "$Dockrrwho" --password-stdin'''
+
+
+}
 }
 
 }
