@@ -13,8 +13,8 @@ passwordVariable: 'Dockrrhow'
 ]){
 sh '''echo "$Dockrrhow"|docker login -u "$Dockrrwho" --password-stdin'''
 sh """cd app && docker build --build-arg ARG1="\$(printf "#%06x" ${(((env.BUILD_NUMBER.toInteger())*0x012345)%0x1000000)})" -t newpodinfo:b${env.BUILD_NUMBER} . """
-sh '''cd app && docker run -d --name rediscache redis --network podinfonetwork'''
-sh """export b=${env.BUILD_NUMBER} && cd app && docker run -d -p 9898:9898 newpodinfo:b\${b} --cache-server=redis://rediscache:6379 --network podinfonetwork"""
+sh '''cd app && docker run -d --name rediscache redis --network f127d4886709'''
+sh """export b=${env.BUILD_NUMBER} && cd app && docker run -d -p 9898:9898 newpodinfo:b\${b} --cache-server=redis://rediscache:6379 --network f127d4886709"""
 }
 }
 
