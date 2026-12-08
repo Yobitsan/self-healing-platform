@@ -16,7 +16,7 @@ sh '''echo "$Dockrrhow"|docker login -u "$Dockrrwho" --password-stdin'''
 sh """cd app && docker build --build-arg ARG1="\$(printf "#%06x" ${(((env.BUILD_NUMBER.toInteger())*0x012345)%0x1000000)})" -t newpodinfo:b${env.BUILD_NUMBER} . """
 //echo "$env.BUILD_NUMBER"
 sh """export b=${env.BUILD_NUMBER}"""
-sh ''' envsubst < composer.template > docker-compose.yaml'''
+sh ''' envsubst < app/omposer.template > docker-compose.yaml'''
 }
 }
 
