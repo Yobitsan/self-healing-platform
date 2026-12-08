@@ -19,7 +19,9 @@ sh '''ocker build --build-arg ARG1="$(printf "#%06x" $(((env.BUILD_NUMBER*0x0123
 
 }
 stage('pushing image'){}
-
+steps{
+echo 'hey :)'
+}
 }
 
 }
