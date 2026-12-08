@@ -11,7 +11,7 @@ passwordVariable: 'Dockrrhow'
 
 )
 ]){
-sh '''echo "$Dockrrhow"|docker login -u "$Dockrrwho" --password-stdin''':
+sh '''echo "$Dockrrhow"|docker login -u "$Dockrrwho" --password-stdin'''
 sh """cd app && docker build --build-arg ARG1="\$(printf "#%06x" ${(((env.BUILD_NUMBER.toInteger())*0x012345)%0x1000000)})" -t newpodinfo:b${env.BUILD_NUMBER} . """
 sh """export b=${env.BUILD_NUMBER}"""
 sh '''cd app && docker run --name rediscache redis'''
