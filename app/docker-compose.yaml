@@ -3,8 +3,8 @@ services:
     image: redis
     container_name: rediscache  
   app:
-    image: newpodinfo:b41
-    pull_policy: never
+    image: yobit/newpodinfo:b61
+#    pull_policy: never
     ports:
       - "9898:9898"
     command: ["./podinfo","--cache-server=redis://rediscache:6379"]    
