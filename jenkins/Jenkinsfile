@@ -24,7 +24,7 @@ sh '''sleep 5'''
 }
 stage('pushing image'){
 steps{
-sh """docker psuh newpodinfo:b${env.BUILD_NUMBER}"""
+sh """docker push newpodinfo:b${env.BUILD_NUMBER}"""
 
 }
 
