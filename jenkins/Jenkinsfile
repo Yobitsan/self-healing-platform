@@ -16,8 +16,10 @@ sh """cd app && docker build --build-arg ARG1="\$(printf "#%06x" ${(((env.BUILD_
 sh '''cd app && docker run -d --name rediscache --network f127d4886709 redis'''
 sh """export b=${env.BUILD_NUMBER} && cd app && docker run -d --name main --network f127d4886709 -p 9898:9898 newpodinfo:b\${b} --cache-server=redis://rediscache:6379"""
 sh '''sleep 5''' 
-//sh '''curl -f vmip:9898'''
-//sh '''curl -f -X 'POST' 'http://vmip:9898/cache/key1' -H 'accept: application/json' -d 'examplevalue' '''
+sh '''docker network connect f127d4886709 $(hostname) '''
+sh '''curl -f http://main:9898'''
+sh '''curl -f -X 'POST' 'http://main:9898/cache/key1' -H 'accept: application/json' -d 'examplevalue' '''
+sh '''docker network disconnect f127d4886709 $(hostname)'''
 }
 }
 
