@@ -32,7 +32,7 @@ sh """docker rmi newpodinfo:b${env.BUILD_NUMBER} """
 
 }
 post{
-always{]
+always{
 sh '''docker logout'''
 }
 
