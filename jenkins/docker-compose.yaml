@@ -1,12 +1,14 @@
 services:
   jenkinme:
-    image: jenkins/jenkins
+    image: jenkinswithclis
     container_name: jenkins1
     ports:
       - "8080:8080"
       - "50000:50000"
     volumes:
-      - "jenkins_init:/var/jenkin_home"    
+      - "jenkins_init:/var/jenkins_home"
+      - "./kubeconfig:/root/.kube/config"
+      - "/var/run/docker.sock:/var/run/docker.sock"    
 volumes:
   jenkins_init:
 
