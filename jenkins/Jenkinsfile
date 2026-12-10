@@ -28,7 +28,7 @@ stage('pushing image'){
 steps{
 sh '''docker stop rediscache main && docker rm rediscache main'''
 sh """docker tag newpodinfo:b${env.BUILD_NUMBER} yobit/newpodinfo:b${env.BUILD_NUMBER} && docker push yobit/newpodinfo:b${env.BUILD_NUMBER}"""
-sh """docker rmi newpodinfo:b${env.BUILD_NUMBER} """
+sh """docker rmi newpodinfo:b${env.BUILD_NUMBER} && yobit/docker rmi newpodinfo:b${env.BUILD_NUMBER}"""
 
 }
 post{
