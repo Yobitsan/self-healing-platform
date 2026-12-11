@@ -8,4 +8,4 @@ spec:
   containers:
     - name: theapp
       image: stefanprodan/podinfo
-      command: ["./podinfo","--cache-server=redis://10.96.226.81:6379"]  
+      args: ["./podinfo","--cache-server=redis://10.96.226.81:6379"]  
