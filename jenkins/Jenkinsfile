@@ -50,7 +50,7 @@ sh """cat r12.yaml"""
 sh '''kubectl apply -f r12.yaml'''
 sh '''kubectl apply -f r2.yaml'''
 sh '''kubectl exec apppod -- curl -f localhost:9898'''
-sh '''kubectl exec apppod --curl -f -X 'POST' \
+sh '''kubectl exec apppod -- curl -f -X 'POST' \
   'http://localhost:9898/cache/examplekey' \
   -H 'accept: application/json' \
   -d 'exampleval' '''
