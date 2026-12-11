@@ -40,11 +40,12 @@ sh '''docker logout'''
 
 }
 stage('kubernetes'){
+steps{
 sh '''cp app/k8s/* . '''
 //sh '''#change image name in yamls'''
 //sh '''#lowk the kubectl apply -f r.yaml times 4'''
 //sh '''port forwarding and checking curl'''
-
+}
 }
 
 }
