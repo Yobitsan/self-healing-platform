@@ -49,7 +49,7 @@ sh '''sed -i "s|10.96.226.81|$(kubectl get services | grep "connector-service" |
 sh """cat r12.yaml"""
 sh '''kubectl apply -f r12.yaml'''
 sh '''kubectl apply -f r2.yaml'''
-//sh '''port forwarding and checking curl'''
+sh '''kubectl exec apppod -- curl -f localhost:9898'''
 }
 }
 
