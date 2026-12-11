@@ -42,7 +42,7 @@ sh '''docker logout'''
 stage('kubernetes'){
 steps{
 sh '''cp app/k8s/* . '''
-sh """export b=${env.BUILD_NUMBER}  && sed -i "s|stefanprodan/podinfo|yobit/newpodinfo:b$\b|g" r12.yaml """
+sh """export b=${env.BUILD_NUMBER}  && sed -i "s|stefanprodan/podinfo|yobit/newpodinfo:b\$b|g" r12.yaml """
 sh """cat r12.yaml"""
 //sh '''#lowk the kubectl apply -f r.yaml times 4'''
 //sh '''port forwarding and checking curl'''
